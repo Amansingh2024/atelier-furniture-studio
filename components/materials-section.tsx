@@ -14,7 +14,7 @@ export function MaterialsSection() {
   return (
     <section
       id="materials"
-      className="border-y border-zinc-200 bg-[#f3f1eb] py-24 dark:border-zinc-800 dark:bg-zinc-900/50 md:py-32"
+      className="scroll-mt-20 border-y border-zinc-200 bg-[#f3f1eb] py-20 dark:border-zinc-800 dark:bg-zinc-900/50 md:py-32"
       aria-labelledby="materials-heading"
     >
       <div className="mx-auto max-w-7xl px-6 md:px-10">

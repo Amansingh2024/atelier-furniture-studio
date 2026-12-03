@@ -12,7 +12,7 @@ export function ProcessFaqSection() {
   return (
     <section
       id="process"
-      className="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-32"
+      className="mx-auto max-w-7xl scroll-mt-20 px-6 py-20 md:px-10 md:py-32"
       aria-labelledby="process-heading"
     >
       {/* 4-Stage Craft Process */}

@@ -399,9 +399,10 @@ export const EditorialColumnShowcase = React.forwardRef<
       ref={setMergedRef}
       data-scope={scopeId}
       className={cn(
-        'relative w-full aspect-[648/407] overflow-hidden select-none',
+        'relative w-full overflow-hidden select-none',
         themeSurfaceClasses,
         showCustomCursor && 'md:cursor-none',
+        'md:aspect-[648/407]',
         className
       )}
       style={{
@@ -416,6 +417,128 @@ export const EditorialColumnShowcase = React.forwardRef<
       aria-label={`${brandName} interactive architectural showcase`}
       {...rest}
     >
+      {/* Mobile / iPhone Touch-First Architectural Stage (< 768px) */}
+      <div className="block md:hidden">
+        <div className="p-5 sm:p-7">
+          <div className="flex items-start justify-between gap-4">
+            <button
+              type="button"
+              onClick={handleCollapse}
+              aria-label={`${brandName} overview`}
+              className="inline-flex items-center gap-2 border-0 bg-transparent p-0 text-current"
+            >
+              <StudioLogoMark className="h-5 w-6 shrink-0" />
+              <span className="text-base font-normal tracking-tight">
+                {brandName}
+              </span>
+            </button>
+            <p className="m-0 text-right text-xs leading-snug opacity-75">
+              {taglineTop}
+              <br />
+              {taglineBottom}
+            </p>
+          </div>
+
+          <h2 className="mt-6 text-2xl font-normal uppercase leading-tight tracking-[0.02em] sm:text-3xl">
+            {headlineTop}
+            <br />
+            {headlineBottom}
+          </h2>
+
+          <button
+            type="button"
+            onClick={handleExploreClick}
+            className={cn(
+              'mt-5 inline-flex min-h-[44px] items-center justify-center rounded-full border px-5 text-xs uppercase tracking-[0.14em] transition-colors',
+              pillIdleClasses
+            )}
+          >
+            {ctaLabel}
+          </button>
+        </div>
+
+        {activeSection ? (
+          <div className="relative overflow-hidden border-t border-zinc-200 dark:border-zinc-800">
+            <div className="relative aspect-[4/3] w-full">
+              <img
+                src={activeSection.backgroundImage}
+                alt={`${activeSection.labelTop} ${activeSection.labelBottom}`}
+                className="h-full w-full object-cover"
+                style={{
+                  objectPosition: activeSection.objectPosition ?? 'center center',
+                }}
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/20"
+              />
+              <button
+                type="button"
+                onClick={handleCollapse}
+                className="absolute top-3 left-3 min-h-[36px] rounded-full border border-white/40 bg-black/45 px-3.5 text-[11px] uppercase tracking-[0.14em] text-white backdrop-blur-sm"
+              >
+                Overview
+              </button>
+              <button
+                type="button"
+                onClick={handleNextStory}
+                aria-label="Next story"
+                className="absolute right-3 bottom-3 flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border-2 border-white shadow-lg"
+              >
+                <img
+                  src={activeSection.thumbnailImage}
+                  alt=""
+                  className="h-full w-full object-cover"
+                />
+              </button>
+              <div className="absolute right-22 bottom-4 left-4 text-white">
+                <p className="text-lg font-normal uppercase leading-tight tracking-[0.04em]">
+                  {activeSection.labelTop} {activeSection.labelBottom}
+                </p>
+              </div>
+            </div>
+            <div className="bg-zinc-950 px-5 py-4 text-white">
+              <p className="text-sm font-light leading-relaxed text-zinc-200">
+                {activeSection.description}
+              </p>
+              <button
+                type="button"
+                onClick={handleNextStory}
+                className="mt-3 inline-flex min-h-[40px] items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-white underline underline-offset-4"
+              >
+                <span>{scrollHintLabel}</span>
+                <ArrowDownRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 border-t border-zinc-200 dark:border-zinc-800">
+            {safeSections.map((section, idx) => (
+              <button
+                key={section.id}
+                type="button"
+                onClick={() => handleSelectSection(section.id)}
+                className={cn(
+                  'group relative flex min-h-[124px] flex-col justify-between overflow-hidden border-zinc-200 p-4 text-left transition-colors dark:border-zinc-800',
+                  idx % 2 === 0 && 'border-r',
+                  idx < 2 && 'border-b'
+                )}
+              >
+                <span className="text-[10px] uppercase tracking-[0.18em] opacity-55">
+                  0{idx + 1}
+                </span>
+                <div className="mt-4 text-sm font-normal uppercase leading-snug tracking-[0.04em]">
+                  <div>{section.labelTop}</div>
+                  <div>{section.labelBottom}</div>
+                </div>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Desktop Architectural Column Stage (>= 768px) */}
+      <div className="hidden md:block md:h-full md:w-full">
       {/* Full-bleed Clipped Photo Layers */}
       {safeSections.map((section, idx) => {
         const isActive = activeId === section.id;
@@ -835,6 +958,7 @@ export const EditorialColumnShowcase = React.forwardRef<
           </div>
         </div>
       )}
+      </div>
     </section>
   );
 });

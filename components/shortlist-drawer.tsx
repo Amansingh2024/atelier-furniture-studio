@@ -43,7 +43,7 @@ export function ShortlistDrawer() {
             exit={{ x: '100%' }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="flex h-full w-full max-w-md flex-col justify-between border-l border-zinc-200 bg-[#faf9f6] p-6 text-zinc-950 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50"
+            className="flex h-[100dvh] w-full max-w-md flex-col justify-between border-l border-zinc-200 bg-[#faf9f6] p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] text-zinc-950 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50"
           >
             <div className="flex min-h-0 flex-1 flex-col">
               <div className="flex items-center justify-between border-b border-zinc-200 pb-4 dark:border-zinc-800">
@@ -71,7 +71,7 @@ export function ShortlistDrawer() {
                   </p>
                 </div>
               ) : (
-                <ul className="mt-6 flex-1 space-y-5 overflow-y-auto pr-1">
+                <ul className="mt-6 flex-1 space-y-5 overflow-y-auto overscroll-contain pr-1">
                   {shortlist.map((entry) => (
                     <li
                       key={`${entry.piece.id}-${entry.swatchName}`}

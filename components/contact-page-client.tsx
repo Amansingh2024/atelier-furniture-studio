@@ -298,7 +298,7 @@ export function ContactPageClient() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Rohan Kapoor"
-                      className="w-full border-b border-zinc-300 bg-transparent py-2.5 text-sm outline-none focus:border-zinc-950 dark:border-zinc-700 dark:focus:border-zinc-100"
+                      className="w-full rounded-none border-b border-zinc-300 bg-transparent py-2.5 text-base outline-none focus:border-zinc-950 dark:border-zinc-700 dark:focus:border-zinc-100 md:text-sm"
                     />
                   </div>
                   <div>
@@ -315,7 +315,7 @@ export function ContactPageClient() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="rohan@atelier.com"
-                      className="w-full border-b border-zinc-300 bg-transparent py-2.5 text-sm outline-none focus:border-zinc-950 dark:border-zinc-700 dark:focus:border-zinc-100"
+                      className="w-full rounded-none border-b border-zinc-300 bg-transparent py-2.5 text-base outline-none focus:border-zinc-950 dark:border-zinc-700 dark:focus:border-zinc-100 md:text-sm"
                     />
                   </div>
                   <div>
@@ -331,7 +331,7 @@ export function ContactPageClient() {
                       value={practice}
                       onChange={(e) => setPractice(e.target.value)}
                       placeholder="Optional"
-                      className="w-full border-b border-zinc-300 bg-transparent py-2.5 text-sm outline-none focus:border-zinc-950 dark:border-zinc-700 dark:focus:border-zinc-100"
+                      className="w-full rounded-none border-b border-zinc-300 bg-transparent py-2.5 text-base outline-none focus:border-zinc-950 dark:border-zinc-700 dark:focus:border-zinc-100 md:text-sm"
                     />
                   </div>
                   <div>
@@ -347,7 +347,7 @@ export function ContactPageClient() {
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
                       placeholder="Mumbai, India"
-                      className="w-full border-b border-zinc-300 bg-transparent py-2.5 text-sm outline-none focus:border-zinc-950 dark:border-zinc-700 dark:focus:border-zinc-100"
+                      className="w-full rounded-none border-b border-zinc-300 bg-transparent py-2.5 text-base outline-none focus:border-zinc-950 dark:border-zinc-700 dark:focus:border-zinc-100 md:text-sm"
                     />
                   </div>
                 </div>
@@ -364,7 +364,7 @@ export function ContactPageClient() {
                       id="contact-gallery"
                       value={selectedGallery}
                       onChange={(e) => setSelectedGallery(e.target.value)}
-                      className="w-full border-b border-zinc-300 bg-transparent py-2.5 text-sm outline-none focus:border-zinc-950 dark:border-zinc-700 dark:bg-zinc-950 dark:focus:border-zinc-100"
+                      className="w-full rounded-none border-b border-zinc-300 bg-transparent py-2.5 text-base outline-none focus:border-zinc-950 dark:border-zinc-700 dark:bg-zinc-950 dark:focus:border-zinc-100 md:text-sm"
                     >
                       {SHOWROOMS.map((room) => (
                         <option key={room.city} value={room.city}>
@@ -387,7 +387,7 @@ export function ContactPageClient() {
                       id="contact-timeline"
                       value={timeline}
                       onChange={(e) => setTimeline(e.target.value)}
-                      className="w-full border-b border-zinc-300 bg-transparent py-2.5 text-sm outline-none focus:border-zinc-950 dark:border-zinc-700 dark:bg-zinc-950 dark:focus:border-zinc-100"
+                      className="w-full rounded-none border-b border-zinc-300 bg-transparent py-2.5 text-base outline-none focus:border-zinc-950 dark:border-zinc-700 dark:bg-zinc-950 dark:focus:border-zinc-100 md:text-sm"
                     >
                       <option value="Immediate / Stock Check">Immediate / Stock Check</option>
                       <option value="2–4 Months">2–4 Months</option>
@@ -425,7 +425,7 @@ export function ContactPageClient() {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Tell us about your space, preferred finishes, custom table lengths, or viewing date..."
-                    className="w-full resize-none border-b border-zinc-300 bg-transparent py-2.5 text-sm outline-none focus:border-zinc-950 dark:border-zinc-700 dark:focus:border-zinc-100"
+                    className="w-full resize-none rounded-none border-b border-zinc-300 bg-transparent py-2.5 text-base outline-none focus:border-zinc-950 dark:border-zinc-700 dark:focus:border-zinc-100 md:text-sm"
                   />
                 </div>
 

@@ -23,7 +23,7 @@ export function AtelierInquirySection() {
   return (
     <section
       id="atelier"
-      className="border-t border-zinc-200 bg-[#f7f5ef] py-24 dark:border-zinc-800 dark:bg-zinc-900/35 md:py-32"
+      className="scroll-mt-20 border-t border-zinc-200 bg-[#f7f5ef] py-20 dark:border-zinc-800 dark:bg-zinc-900/35 md:py-32"
       aria-labelledby="atelier-heading"
     >
       <div className="mx-auto max-w-7xl px-6 md:px-10">
@@ -152,7 +152,7 @@ export function AtelierInquirySection() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Aarav Mehta"
-                      className="w-full border-b border-zinc-300 bg-transparent py-2.5 text-sm outline-none transition-colors focus:border-zinc-950 dark:border-zinc-700 dark:focus:border-zinc-100"
+                      className="w-full rounded-none border-b border-zinc-300 bg-transparent py-2.5 text-base outline-none transition-colors focus:border-zinc-950 dark:border-zinc-700 dark:focus:border-zinc-100 md:text-sm"
                     />
                   </div>
                   <div>
@@ -169,7 +169,7 @@ export function AtelierInquirySection() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="studio@practice.com"
-                      className="w-full border-b border-zinc-300 bg-transparent py-2.5 text-sm outline-none transition-colors focus:border-zinc-950 dark:border-zinc-700 dark:focus:border-zinc-100"
+                      className="w-full rounded-none border-b border-zinc-300 bg-transparent py-2.5 text-base outline-none transition-colors focus:border-zinc-950 dark:border-zinc-700 dark:focus:border-zinc-100 md:text-sm"
                     />
                   </div>
                 </div>
@@ -185,7 +185,7 @@ export function AtelierInquirySection() {
                     id="inquiry-showroom"
                     value={showroom}
                     onChange={(e) => setShowroom(e.target.value)}
-                    className="w-full border-b border-zinc-300 bg-transparent py-2.5 text-sm outline-none transition-colors focus:border-zinc-950 dark:border-zinc-700 dark:bg-zinc-950 dark:focus:border-zinc-100"
+                    className="w-full rounded-none border-b border-zinc-300 bg-transparent py-2.5 text-base outline-none transition-colors focus:border-zinc-950 dark:border-zinc-700 dark:bg-zinc-950 dark:focus:border-zinc-100 md:text-sm"
                   >
                     {SHOWROOMS.map((r) => (
                       <option key={r.city} value={r.city}>
@@ -211,7 +211,7 @@ export function AtelierInquirySection() {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Share room dimensions, timeline, or material swatch preferences..."
-                    className="w-full resize-none border-b border-zinc-300 bg-transparent py-2.5 text-sm outline-none transition-colors focus:border-zinc-950 dark:border-zinc-700 dark:focus:border-zinc-100"
+                    className="w-full resize-none rounded-none border-b border-zinc-300 bg-transparent py-2.5 text-base outline-none transition-colors focus:border-zinc-950 dark:border-zinc-700 dark:focus:border-zinc-100 md:text-sm"
                   />
                 </div>
 

@@ -277,7 +277,7 @@ export function FloatingConcierge() {
   };
 
   return (
-    <div className="fixed right-5 bottom-5 z-40 flex flex-col items-end gap-3">
+    <div className="fixed right-[calc(1rem+env(safe-area-inset-right))] bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 flex flex-col items-end gap-3 sm:right-5 sm:bottom-5">
       {/* AI Concierge Popover Window */}
       <AnimatePresence>
         {chatOpen && (
@@ -287,7 +287,7 @@ export function FloatingConcierge() {
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             aria-label="Studio AI Concierge"
-            className="flex h-[470px] w-[calc(100vw-2.5rem)] max-w-[380px] flex-col overflow-hidden border border-zinc-200 bg-[#faf9f6] text-zinc-950 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50"
+            className="flex h-[min(470px,calc(100dvh-7.5rem))] w-[calc(100vw-2rem)] max-w-[380px] flex-col overflow-hidden border border-zinc-200 bg-[#faf9f6] text-zinc-950 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-zinc-200 bg-white px-4 py-3 dark:border-zinc-800 dark:bg-zinc-900/80">
@@ -317,7 +317,7 @@ export function FloatingConcierge() {
             {/* Messages */}
             <div
               ref={scrollRef}
-              className="flex-1 space-y-4 overflow-y-auto px-4 py-4"
+              className="flex-1 space-y-4 overflow-y-auto overscroll-contain px-4 py-4"
             >
               {messages.map((msg) => (
                 <div
@@ -449,7 +449,7 @@ export function FloatingConcierge() {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask AI about chairs, colors, sizes..."
                 aria-label="Ask Studio AI Concierge"
-                className="flex-1 bg-transparent text-xs outline-none placeholder:text-zinc-400"
+                className="flex-1 bg-transparent text-base outline-none placeholder:text-zinc-400 sm:text-xs"
               />
               <button
                 type="submit"

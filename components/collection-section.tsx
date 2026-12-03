@@ -60,7 +60,7 @@ export function CollectionSection() {
   return (
     <section
       id="collection"
-      className="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-32"
+      className="mx-auto max-w-7xl scroll-mt-20 px-6 py-20 md:px-10 md:py-32"
       aria-labelledby="collection-heading"
     >
       {/* Section Header */}
@@ -207,7 +207,7 @@ export function CollectionSection() {
                         aria-pressed={active}
                         onClick={() => handleSelectSwatch(piece.id, swatch.name)}
                         className={cn(
-                          'h-5 w-5 rounded-full border transition-all duration-200',
+                          'h-7 w-7 rounded-full border transition-all duration-200 sm:h-5 sm:w-5',
                           active
                             ? 'scale-110 border-zinc-950 ring-1 ring-zinc-950 ring-offset-2 dark:border-zinc-100 dark:ring-zinc-100 dark:ring-offset-zinc-950'
                             : 'border-zinc-300 opacity-80 hover:scale-105 hover:opacity-100 dark:border-zinc-700'
@@ -273,7 +273,7 @@ export function CollectionSection() {
                   exit={{ opacity: 0, y: 10, scale: 0.98 }}
                   transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                   onClick={(e) => e.stopPropagation()}
-                  className="relative grid max-h-[90vh] w-full max-w-4xl grid-cols-1 overflow-y-auto border border-zinc-200 bg-[#faf9f6] text-zinc-950 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 md:grid-cols-12"
+                  className="relative grid max-h-[90dvh] w-full max-w-4xl grid-cols-1 overflow-y-auto overscroll-contain border border-zinc-200 bg-[#faf9f6] text-zinc-950 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 md:grid-cols-12"
                 >
                   <button
                     type="button"

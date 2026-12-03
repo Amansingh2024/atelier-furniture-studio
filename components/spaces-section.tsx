@@ -35,7 +35,7 @@ export function SpacesSection() {
   return (
     <section
       id="spaces"
-      className="border-t border-zinc-200 py-24 dark:border-zinc-800 md:py-32"
+      className="scroll-mt-20 border-t border-zinc-200 py-20 dark:border-zinc-800 md:py-32"
       aria-labelledby="spaces-heading"
     >
       <div className="mx-auto max-w-7xl px-6 md:px-10">
