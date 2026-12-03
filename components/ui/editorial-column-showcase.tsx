@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { ArrowDownRight } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { cn, assetPath } from '@/lib/utils';
 
 export interface ShowcaseSection {
   id: string;
@@ -461,7 +461,7 @@ export const EditorialColumnShowcase = React.forwardRef<
           <div className="relative overflow-hidden border-t border-zinc-200 dark:border-zinc-800">
             <div className="relative aspect-[4/3] w-full">
               <img
-                src={activeSection.backgroundImage}
+                src={assetPath(activeSection.backgroundImage)}
                 alt={`${activeSection.labelTop} ${activeSection.labelBottom}`}
                 className="h-full w-full object-cover"
                 style={{
@@ -486,7 +486,7 @@ export const EditorialColumnShowcase = React.forwardRef<
                 className="absolute right-3 bottom-3 flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border-2 border-white shadow-lg"
               >
                 <img
-                  src={activeSection.thumbnailImage}
+                  src={assetPath(activeSection.thumbnailImage)}
                   alt=""
                   className="h-full w-full object-cover"
                 />
@@ -557,7 +557,7 @@ export const EditorialColumnShowcase = React.forwardRef<
             }}
           >
             <img
-              src={section.backgroundImage}
+              src={assetPath(section.backgroundImage)}
               alt=""
               className="block h-full w-full object-cover"
               style={{
@@ -878,7 +878,7 @@ export const EditorialColumnShowcase = React.forwardRef<
         <div className="h-full w-full overflow-hidden rounded-full bg-zinc-100 shadow-[0_12px_32px_rgba(0,0,0,0.22)]">
           {activeSection && (
             <img
-              src={activeSection.thumbnailImage}
+              src={assetPath(activeSection.thumbnailImage)}
               alt={`${activeSection.labelTop} ${activeSection.labelBottom} detail preview`}
               className="block h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
             />

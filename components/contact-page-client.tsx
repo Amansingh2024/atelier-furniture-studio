@@ -17,7 +17,7 @@ import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { SHOWROOMS } from '@/data/furniture';
 import { useShortlist } from '@/components/shortlist-provider';
-import { cn } from '@/lib/utils';
+import { cn, assetPath } from '@/lib/utils';
 
 const INQUIRY_TYPES = [
   'Private Residence',
@@ -163,7 +163,7 @@ export function ContactPageClient() {
                     >
                       <div className="flex items-center gap-3">
                         <img
-                          src={entry.swatchImage}
+                          src={assetPath(entry.swatchImage)}
                           alt={entry.piece.name}
                           className="h-12 w-14 shrink-0 border border-zinc-200 object-cover dark:border-zinc-800"
                         />

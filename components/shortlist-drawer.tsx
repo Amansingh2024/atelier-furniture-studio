@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Minus, Plus, Trash2, X, ArrowUpRight } from 'lucide-react';
 import { useShortlist } from '@/components/shortlist-provider';
+import { assetPath } from '@/lib/utils';
 
 export function ShortlistDrawer() {
   const {
@@ -78,7 +79,7 @@ export function ShortlistDrawer() {
                       className="flex gap-4 border-b border-zinc-200/80 pb-5 dark:border-zinc-800"
                     >
                       <img
-                        src={entry.swatchImage}
+                        src={assetPath(entry.swatchImage)}
                         alt={`${entry.piece.name} in ${entry.swatchName}`}
                         className="h-20 w-24 shrink-0 border border-zinc-200 object-cover dark:border-zinc-800"
                       />

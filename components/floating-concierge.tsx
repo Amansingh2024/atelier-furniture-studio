@@ -19,7 +19,7 @@ import {
   type FurniturePiece,
 } from '@/data/furniture';
 import { useShortlist, type ShortlistEntry } from '@/components/shortlist-provider';
-import { cn } from '@/lib/utils';
+import { cn, assetPath } from '@/lib/utils';
 
 // Default atelier WhatsApp concierge number (international format without +)
 const WHATSAPP_NUMBER = '390289412240';
@@ -350,7 +350,7 @@ export function FloatingConcierge() {
                           >
                             <div className="flex items-center gap-2.5">
                               <img
-                                src={piece.swatches[0].image}
+                                src={assetPath(piece.swatches[0].image)}
                                 alt={piece.name}
                                 className="h-11 w-14 shrink-0 object-cover"
                               />

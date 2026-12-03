@@ -10,7 +10,7 @@ import {
   type FurniturePiece,
 } from '@/data/furniture';
 import { useShortlist } from '@/components/shortlist-provider';
-import { cn } from '@/lib/utils';
+import { cn, assetPath } from '@/lib/utils';
 
 const CATEGORIES: FurnitureCategory[] = ['All', 'Seating', 'Tables', 'Dining'];
 
@@ -132,7 +132,7 @@ export function CollectionSection() {
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={activeSwatch.image}
-                    src={activeSwatch.image}
+                    src={assetPath(activeSwatch.image)}
                     alt={`${piece.name} — ${activeSwatch.name}`}
                     initial={{ opacity: 0.35, scale: 1.015 }}
                     animate={{ opacity: 1, scale: 1 }}
@@ -290,7 +290,7 @@ export function CollectionSection() {
                       <AnimatePresence mode="wait">
                         <motion.img
                           key={modalSwatch.image}
-                          src={modalSwatch.image}
+                          src={assetPath(modalSwatch.image)}
                           alt={`${inspectedPiece.name} — ${modalSwatch.name}`}
                           initial={{ opacity: 0.4 }}
                           animate={{ opacity: 1 }}
@@ -303,7 +303,7 @@ export function CollectionSection() {
                     <div className="grid grid-cols-2 gap-3">
                       <div className="aspect-square overflow-hidden border border-zinc-200 dark:border-zinc-800">
                         <img
-                          src={inspectedPiece.detailImage}
+                          src={assetPath(inspectedPiece.detailImage)}
                           alt={`${inspectedPiece.name} craftsmanship detail`}
                           className="h-full w-full object-cover"
                         />

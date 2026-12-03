@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Check, SunMedium } from 'lucide-react';
 import { ARCHITECTURAL_SPACES, FURNITURE_PIECES } from '@/data/furniture';
 import { useShortlist } from '@/components/shortlist-provider';
-import { cn } from '@/lib/utils';
+import { cn, assetPath } from '@/lib/utils';
 
 export function SpacesSection() {
   const { addToShortlist } = useShortlist();
@@ -83,7 +83,7 @@ export function SpacesSection() {
               <AnimatePresence mode="wait">
                 <motion.img
                   key={activeSpace.id}
-                  src={activeSpace.image}
+                  src={assetPath(activeSpace.image)}
                   alt={activeSpace.title}
                   initial={{ opacity: 0.3, scale: 1.02 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -129,7 +129,7 @@ export function SpacesSection() {
                     >
                       <div className="flex items-center gap-3">
                         <img
-                          src={piece.swatches[0].image}
+                          src={assetPath(piece.swatches[0].image)}
                           alt={piece.name}
                           className="h-12 w-14 shrink-0 object-cover"
                         />

@@ -4,7 +4,7 @@ import * as React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Check, Compass } from 'lucide-react';
 import { MATERIAL_PILLARS } from '@/data/furniture';
-import { cn } from '@/lib/utils';
+import { cn, assetPath } from '@/lib/utils';
 
 export function MaterialsSection() {
   const [activeId, setActiveId] = React.useState(MATERIAL_PILLARS[0].id);
@@ -108,7 +108,7 @@ export function MaterialsSection() {
               <AnimatePresence mode="wait">
                 <motion.img
                   key={activePillar.id}
-                  src={activePillar.image}
+                  src={assetPath(activePillar.image)}
                   alt={activePillar.title}
                   initial={{ opacity: 0, scale: 1.03 }}
                   animate={{ opacity: 1, scale: 1 }}
