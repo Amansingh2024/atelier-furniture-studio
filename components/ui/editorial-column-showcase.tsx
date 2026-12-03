@@ -459,14 +459,18 @@ export const EditorialColumnShowcase = React.forwardRef<
 
         {activeSection ? (
           <div className="relative overflow-hidden border-t border-zinc-200 dark:border-zinc-800">
-            <div className="relative aspect-[4/3] w-full">
+            <div className="group relative aspect-[4/3] w-full overflow-hidden">
               <img
                 src={assetPath(activeSection.backgroundImage)}
                 alt={`${activeSection.labelTop} ${activeSection.labelBottom}`}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 style={{
                   objectPosition: activeSection.objectPosition ?? 'center center',
                 }}
+              />
+              <div
+                aria-hidden="true"
+                className="group-hover-sheen pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent"
               />
               <div
                 aria-hidden="true"
@@ -475,7 +479,7 @@ export const EditorialColumnShowcase = React.forwardRef<
               <button
                 type="button"
                 onClick={handleCollapse}
-                className="absolute top-3 left-3 min-h-[36px] rounded-full border border-white/40 bg-black/45 px-3.5 text-[11px] uppercase tracking-[0.14em] text-white backdrop-blur-sm"
+                className="absolute top-3 left-3 min-h-[36px] rounded-full border border-white/40 bg-black/45 px-3.5 text-[11px] uppercase tracking-[0.14em] text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-zinc-950"
               >
                 Overview
               </button>
@@ -483,12 +487,12 @@ export const EditorialColumnShowcase = React.forwardRef<
                 type="button"
                 onClick={handleNextStory}
                 aria-label="Next story"
-                className="absolute right-3 bottom-3 flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border-2 border-white shadow-lg"
+                className="group/thumb absolute right-3 bottom-3 flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border-2 border-white shadow-lg transition-transform duration-300 hover:scale-105"
               >
                 <img
                   src={assetPath(activeSection.thumbnailImage)}
                   alt=""
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover/thumb:scale-110"
                 />
               </button>
               <div className="absolute right-22 bottom-4 left-4 text-white">
@@ -519,15 +523,21 @@ export const EditorialColumnShowcase = React.forwardRef<
                 type="button"
                 onClick={() => handleSelectSection(section.id)}
                 className={cn(
-                  'group relative flex min-h-[124px] flex-col justify-between overflow-hidden border-zinc-200 p-4 text-left transition-colors dark:border-zinc-800',
+                  'group relative flex min-h-[128px] flex-col justify-between overflow-hidden border-zinc-200 p-4 text-left transition-colors dark:border-zinc-800',
                   idx % 2 === 0 && 'border-r',
                   idx < 2 && 'border-b'
                 )}
               >
-                <span className="text-[10px] uppercase tracking-[0.18em] opacity-55">
+                <img
+                  src={assetPath(section.backgroundImage)}
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15 transition-all duration-700 ease-out group-hover:scale-110 group-hover:opacity-35"
+                />
+                <span className="relative z-10 text-[10px] uppercase tracking-[0.18em] opacity-70">
                   0{idx + 1}
                 </span>
-                <div className="mt-4 text-sm font-normal uppercase leading-snug tracking-[0.04em]">
+                <div className="relative z-10 mt-4 text-sm font-normal uppercase leading-snug tracking-[0.04em]">
                   <div>{section.labelTop}</div>
                   <div>{section.labelBottom}</div>
                 </div>
@@ -875,12 +885,12 @@ export const EditorialColumnShowcase = React.forwardRef<
           } cubic-bezier(0.22, 1, 0.36, 1) 180ms`,
         }}
       >
-        <div className="h-full w-full overflow-hidden rounded-full bg-zinc-100 shadow-[0_12px_32px_rgba(0,0,0,0.22)]">
+        <div className="h-full w-full overflow-hidden rounded-full bg-zinc-100 shadow-[0_12px_32px_rgba(0,0,0,0.22)] ring-2 ring-white/40 transition-all duration-500 group-hover:ring-white">
           {activeSection && (
             <img
               src={assetPath(activeSection.thumbnailImage)}
               alt={`${activeSection.labelTop} ${activeSection.labelBottom} detail preview`}
-              className="block h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+              className="block h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
             />
           )}
         </div>

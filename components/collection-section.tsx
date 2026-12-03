@@ -160,7 +160,7 @@ export function CollectionSection() {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0.45 }}
                     transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.09]"
                   />
                 </AnimatePresence>
 
@@ -352,16 +352,24 @@ export function CollectionSection() {
                           animate={{ opacity: 1, scale: 1 }}
                           exit={{ opacity: 0.4 }}
                           transition={{ duration: 0.32 }}
-                          className="h-full w-full object-cover transition-transform duration-700 group-hover/modal:scale-105"
+                          className="h-full w-full object-cover transition-transform duration-700 group-hover/modal:scale-[1.07]"
                         />
                       </AnimatePresence>
+                      <div
+                        aria-hidden="true"
+                        className="group-hover-sheen pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent"
+                      />
                     </div>
                     <div className="grid grid-cols-2 gap-3">
-                      <div className="group/detail aspect-square overflow-hidden border border-zinc-200 dark:border-zinc-800">
+                      <div className="group/detail relative aspect-square overflow-hidden border border-zinc-200 dark:border-zinc-800">
                         <img
                           src={assetPath(inspectedPiece.detailImage)}
                           alt={`${inspectedPiece.name} craftsmanship detail`}
                           className="h-full w-full object-cover transition-transform duration-700 group-hover/detail:scale-110"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="group-hover-sheen pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent"
                         />
                       </div>
                       <div className="flex flex-col justify-between border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950">

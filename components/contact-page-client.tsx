@@ -159,14 +159,16 @@ export function ContactPageClient() {
                   {shortlist.map((entry) => (
                     <li
                       key={`${entry.piece.id}-${entry.swatchName}`}
-                      className="flex items-center justify-between gap-3 border-b border-zinc-100 pb-3 last:border-0 last:pb-0 dark:border-zinc-800"
+                      className="group flex items-center justify-between gap-3 border-b border-zinc-100 pb-3 last:border-0 last:pb-0 dark:border-zinc-800"
                     >
                       <div className="flex items-center gap-3">
-                        <img
-                          src={assetPath(entry.swatchImage)}
-                          alt={entry.piece.name}
-                          className="h-12 w-14 shrink-0 border border-zinc-200 object-cover dark:border-zinc-800"
-                        />
+                        <div className="relative h-12 w-14 shrink-0 overflow-hidden border border-zinc-200 dark:border-zinc-800">
+                          <img
+                            src={assetPath(entry.swatchImage)}
+                            alt={entry.piece.name}
+                            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                          />
+                        </div>
                         <div>
                           <p className="text-xs font-normal">{entry.piece.name}</p>
                           <p className="text-[11px] font-light text-zinc-500">

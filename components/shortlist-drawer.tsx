@@ -76,13 +76,19 @@ export function ShortlistDrawer() {
                   {shortlist.map((entry) => (
                     <li
                       key={`${entry.piece.id}-${entry.swatchName}`}
-                      className="flex gap-4 border-b border-zinc-200/80 pb-5 dark:border-zinc-800"
+                      className="group flex gap-4 border-b border-zinc-200/80 pb-5 dark:border-zinc-800"
                     >
-                      <img
-                        src={assetPath(entry.swatchImage)}
-                        alt={`${entry.piece.name} in ${entry.swatchName}`}
-                        className="h-20 w-24 shrink-0 border border-zinc-200 object-cover dark:border-zinc-800"
-                      />
+                      <div className="relative h-20 w-24 shrink-0 overflow-hidden border border-zinc-200 dark:border-zinc-800">
+                        <img
+                          src={assetPath(entry.swatchImage)}
+                          alt={`${entry.piece.name} in ${entry.swatchName}`}
+                          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="group-hover-sheen pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/25 to-transparent"
+                        />
+                      </div>
                       <div className="flex flex-1 flex-col justify-between">
                         <div>
                           <div className="flex items-start justify-between gap-2">

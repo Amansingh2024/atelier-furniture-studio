@@ -346,14 +346,16 @@ export function FloatingConcierge() {
                         return (
                           <div
                             key={piece.id}
-                            className="flex items-center justify-between gap-2.5 border border-zinc-200 bg-white p-2 dark:border-zinc-800 dark:bg-zinc-900"
+                            className="group flex items-center justify-between gap-2.5 border border-zinc-200 bg-white p-2 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-600"
                           >
                             <div className="flex items-center gap-2.5">
-                              <img
-                                src={assetPath(piece.swatches[0].image)}
-                                alt={piece.name}
-                                className="h-11 w-14 shrink-0 object-cover"
-                              />
+                              <div className="h-11 w-14 shrink-0 overflow-hidden">
+                                <img
+                                  src={assetPath(piece.swatches[0].image)}
+                                  alt={piece.name}
+                                  className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                                />
+                              </div>
                               <div className="min-w-0">
                                 <p className="truncate text-xs font-normal">
                                   {piece.name}
