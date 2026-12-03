@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { motion } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
 import {
   EditorialColumnShowcase,
@@ -97,7 +98,13 @@ export function FormeraExperience() {
         </section>
 
         {/* Architectural Manifesto & Craft Metrics Band */}
-        <section className="mx-auto max-w-7xl px-6 pt-20 pb-6 md:px-10 md:pt-28">
+        <motion.section
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto max-w-7xl px-6 pt-20 pb-6 md:px-10 md:pt-28"
+        >
           <div className="grid grid-cols-1 items-end gap-10 border-b border-zinc-200 pb-16 dark:border-zinc-800 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <p className="mb-3 text-xs uppercase tracking-[0.22em] text-zinc-500">
@@ -109,10 +116,14 @@ export function FormeraExperience() {
               </p>
             </div>
             <div className="grid grid-cols-2 gap-6 sm:grid-cols-4 lg:col-span-5 lg:grid-cols-2">
-              {ATELIER_METRICS.map((metric) => (
-                <div
+              {ATELIER_METRICS.map((metric, idx) => (
+                <motion.div
                   key={metric.label}
-                  className="border-l border-zinc-300 pl-4 dark:border-zinc-700"
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.45, delay: idx * 0.07 }}
+                  className="border-l border-zinc-300 pl-4 transition-colors duration-300 hover:border-zinc-950 dark:border-zinc-700 dark:hover:border-zinc-200"
                 >
                   <p className="text-2xl font-normal tracking-tight text-zinc-950 dark:text-zinc-50">
                     {metric.value}
@@ -120,11 +131,11 @@ export function FormeraExperience() {
                   <p className="mt-1 text-xs font-light text-zinc-500 dark:text-zinc-400">
                     {metric.label}
                   </p>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* 01 · Curated Furniture Collection (Interactive Finish Swatches, Zero Prices) */}
         <CollectionSection />

@@ -46,9 +46,12 @@ export function AtelierInquirySection() {
 
             <div className="mt-10 space-y-6 border-t border-zinc-300/70 pt-8 dark:border-zinc-800">
               {SHOWROOMS.map((room) => (
-                <div key={room.city} className="flex items-start justify-between gap-4">
+                <div
+                  key={room.city}
+                  className="group flex items-start justify-between gap-4 border-l-2 border-transparent pl-0 transition-all duration-300 hover:border-zinc-950 hover:pl-3 dark:hover:border-zinc-200"
+                >
                   <div className="flex items-start gap-3">
-                    <MapPin className="mt-1 h-4 w-4 shrink-0 text-zinc-400" />
+                    <MapPin className="mt-1 h-4 w-4 shrink-0 text-zinc-400 transition-colors group-hover:text-zinc-950 dark:group-hover:text-zinc-100" />
                     <div>
                       <h3 className="text-sm font-normal uppercase tracking-[0.14em] text-zinc-950 dark:text-zinc-50">
                         {room.city}

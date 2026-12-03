@@ -77,22 +77,32 @@ export function SpacesSection() {
         </div>
 
         {/* Lookbook Frame */}
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12"
+        >
           <div className="lg:col-span-8">
-            <div className="relative aspect-[16/10] w-full overflow-hidden border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
+            <div className="group relative aspect-[16/10] w-full overflow-hidden border border-zinc-200 bg-zinc-100 transition-shadow duration-500 hover:shadow-[0_28px_56px_-26px_rgba(20,20,19,0.28)] dark:border-zinc-800 dark:bg-zinc-900">
               <AnimatePresence mode="wait">
                 <motion.img
                   key={activeSpace.id}
                   src={assetPath(activeSpace.image)}
                   alt={activeSpace.title}
-                  initial={{ opacity: 0.3, scale: 1.02 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0.3 }}
-                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  className="h-full w-full object-cover"
+                  initial={{ opacity: 0.25, scale: 1.04, clipPath: 'inset(0% 0% 6% 0%)' }}
+                  animate={{ opacity: 1, scale: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
+                  exit={{ opacity: 0.25 }}
+                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                  className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.04]"
                 />
               </AnimatePresence>
-              <div className="absolute right-4 bottom-4 left-4 flex flex-wrap items-center justify-between gap-2 border border-white/20 bg-zinc-950/75 px-4 py-3 text-xs text-zinc-100 backdrop-blur-md">
+              <div
+                aria-hidden="true"
+                className="group-hover-sheen pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-60"
+              />
+              <div className="absolute right-4 bottom-4 left-4 flex flex-wrap items-center justify-between gap-2 border border-white/20 bg-zinc-950/75 px-4 py-3 text-xs text-zinc-100 backdrop-blur-md transition-transform duration-500 group-hover:-translate-y-0.5">
                 <span className="uppercase tracking-[0.16em]">{activeSpace.title}</span>
                 <span className="inline-flex items-center gap-1.5 font-light text-zinc-300">
                   <SunMedium className="h-3.5 w-3.5" />
@@ -125,14 +135,16 @@ export function SpacesSection() {
                   return (
                     <div
                       key={piece.id}
-                      className="flex items-center justify-between gap-3 border border-zinc-200/80 p-2.5 dark:border-zinc-800"
+                      className="group/item flex items-center justify-between gap-3 border border-zinc-200/80 p-2.5 transition-all duration-300 hover:border-zinc-400 hover:bg-zinc-50 dark:border-zinc-800 dark:hover:border-zinc-600 dark:hover:bg-zinc-900/60"
                     >
                       <div className="flex items-center gap-3">
-                        <img
-                          src={assetPath(piece.swatches[0].image)}
-                          alt={piece.name}
-                          className="h-12 w-14 shrink-0 object-cover"
-                        />
+                        <div className="h-12 w-14 shrink-0 overflow-hidden">
+                          <img
+                            src={assetPath(piece.swatches[0].image)}
+                            alt={piece.name}
+                            className="h-full w-full object-cover transition-transform duration-500 group-hover/item:scale-110"
+                          />
+                        </div>
                         <div>
                           <p className="text-sm font-normal">{piece.name}</p>
                           <p className="text-[11px] font-light text-zinc-500">
@@ -159,7 +171,7 @@ export function SpacesSection() {
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

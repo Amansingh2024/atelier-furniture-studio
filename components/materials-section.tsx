@@ -104,20 +104,24 @@ export function MaterialsSection() {
 
           {/* Right: Macro Material Plate */}
           <div className="lg:col-span-6">
-            <div className="relative aspect-square w-full overflow-hidden border border-zinc-300/80 bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-900">
+            <div className="group relative aspect-square w-full overflow-hidden border border-zinc-300/80 bg-zinc-200 transition-shadow duration-500 hover:shadow-[0_28px_56px_-24px_rgba(20,20,19,0.28)] dark:border-zinc-800 dark:bg-zinc-900">
               <AnimatePresence mode="wait">
                 <motion.img
                   key={activePillar.id}
                   src={assetPath(activePillar.image)}
                   alt={activePillar.title}
-                  initial={{ opacity: 0, scale: 1.03 }}
+                  initial={{ opacity: 0, scale: 1.05 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  className="h-full w-full object-cover"
+                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                  className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.06]"
                 />
               </AnimatePresence>
-              <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between border border-white/25 bg-zinc-950/75 px-4 py-3 text-xs text-zinc-100 backdrop-blur-md">
+              <div
+                aria-hidden="true"
+                className="group-hover-sheen pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-60"
+              />
+              <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between border border-white/25 bg-zinc-950/75 px-4 py-3 text-xs text-zinc-100 backdrop-blur-md transition-transform duration-500 group-hover:-translate-y-0.5">
                 <span className="uppercase tracking-[0.16em]">{activePillar.title}</span>
                 <span className="font-light text-zinc-300">{activePillar.origin}</span>
               </div>
